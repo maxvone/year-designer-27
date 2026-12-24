@@ -36,16 +36,26 @@ a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-under
 
 /* ---------- photo scenes (top and bottom of the page) ---------- */
 /* the minimum height keeps the form above the flower on short phones */
-.scene { position: relative; display: flex; flex-direction: column; min-height: max(100vh, 800px); min-height: max(100svh, 800px); background: var(--wall); color: #fff; }
+.scene { position: relative; display: flex; flex-direction: column; min-height: max(100vh, 740px); min-height: max(100svh, 740px); background: var(--wall); color: #fff; }
 .scene > :not(.photo) { position: relative; }
 .photo { position: absolute; inset: 0; overflow: hidden; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 100%; }
+/* taller than the scene, so the flower sits low and leaves the middle free for the centred text */
+.photo img { display: block; width: 100%; height: 118%; object-fit: cover; object-position: 40% 100%; }
 /* deepens the wall just enough for white text, and leaves the flower bright */
-.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(52, 38, 28, .38) 58%, rgba(52, 38, 28, 0) 74%); }
-.scene-body { padding-block: 56px; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(52, 38, 28, .38) 74%, rgba(52, 38, 28, .1) 86%); }
+.scene-body { flex: 1; display: grid; align-items: center; padding-block: 24px; }
+/* the extra space below matches the logo above, so the text is centred on the whole screen */
+.topbar + .scene-body { padding-bottom: 91px; }
 
-.topbar { display: flex; justify-content: space-between; align-items: center; min-height: 60px; font-size: 14px; }
-.topbar a { padding-block: 12px; }
+.topbar { display: flex; justify-content: center; padding-top: 14px; }
+.logo { display: block; width: 72px; height: auto; }
+/* instagram link at the bottom of the first screen; the flower moves left to make room for it */
+.scene > .bottombar { position: absolute; inset: auto 0 12px; display: flex; justify-content: center; font-size: 14px; }
+.scene:first-child .photo img { object-position: 100% 100%; }
+@media (min-width: 600px) {
+  .scene > .bottombar { justify-content: flex-end; }
+}
+.bottombar a { display: flex; align-items: center; gap: 8px; padding-block: 12px; }
 
 .eyebrow { font-size: 14px; line-height: 1.4; }
 h1 { margin-top: 14px; font-size: clamp(36px, 11.6vw, 64px); line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
@@ -95,7 +105,7 @@ h1 { margin-top: 14px; font-size: clamp(36px, 11.6vw, 64px); line-height: 1; let
 .footer a { display: inline-block; padding-block: 8px; }
 
 @media (max-width: 359px) {
-  .scene { min-height: 940px; }
+  .scene { min-height: 840px; }
 }
 
 /* ---------- wider screens ---------- */
@@ -111,9 +121,17 @@ h1 { margin-top: 14px; font-size: clamp(36px, 11.6vw, 64px); line-height: 1; let
 /* landscape: text on the left, flower on the right */
 @media (min-width: 800px) and (min-aspect-ratio: 5/4) {
   .scene { min-height: max(100vh, 600px); }
-  .photo img { object-position: 100% 100%; }
+  .photo img { height: 100%; object-position: 100% 100%; }
   .photo::after { background: linear-gradient(rgba(52, 38, 28, .28), transparent 16%), linear-gradient(90deg, rgba(52, 38, 28, .42) 35%, rgba(52, 38, 28, .04) 62%); }
-  .scene-body { flex: 1; display: grid; align-items: center; padding-block: 24px 84px; }
+  /* logo and instagram link sit in the corners, 36px from the edges */
+  .topbar, .scene > .bottombar { max-width: none; padding-inline: 36px; }
+  .topbar { justify-content: flex-end; padding-top: 36px; }
+  .scene > .bottombar { bottom: 24px; }
+  .logo { width: 92px; }
+  /* soft shadow under the instagram link, so white text stays readable */
+  .scene:first-child .photo::before { content: ""; position: absolute; inset: auto 0 0; height: 220px; background: linear-gradient(transparent, rgba(52, 38, 28, .22) 45%, rgba(52, 38, 28, .58) 85%); }
+  .scene-body { padding-block: 24px 84px; }
+  .topbar + .scene-body { padding-block: 24px 84px; }
   .column { max-width: min(42vw, 480px); }
   h1 { font-size: clamp(44px, 5.4vw, 70px); }
   .scene h2 { font-size: clamp(40px, 4.6vw, 60px); line-height: 1; }
