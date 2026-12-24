@@ -1,5 +1,5 @@
 // paste your kit form url here: replace YOUR_FORM_ID with the number of your form
-const KIT_FORM_URL = "https://app.kit.com/forms/YOUR_FORM_ID/subscriptions";
+const KIT_FORM_URL = "https://app.kit.com/forms/10379557/subscriptions";
 
 // true = show the success state without sending anything to kit
 const DEMO_MODE = false;
