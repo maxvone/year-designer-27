@@ -89,8 +89,7 @@ h1 { margin-top: 14px; font-size: clamp(36px, 11.6vw, 64px); line-height: 1; let
 .note { padding-block: 96px; }
 .split { display: grid; gap: 40px; }
 .split h2 { font-size: 28px; line-height: 1.1; }
-.preview { margin-bottom: 48px; }
-.preview img { display: block; max-width: 100%; max-height: 560px; }
+.preview { display: block; width: 100%; max-width: 640px; height: auto; margin-bottom: 48px; }
 .parts { display: grid; gap: 44px; }
 .part-label { color: var(--accent); font-size: 14px; }
 .parts h3 { margin: 4px 0 8px; font-size: 20px; line-height: 1.25; }

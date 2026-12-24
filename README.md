@@ -11,9 +11,9 @@ A static page: `index.html`, `styles.css`, `script.js` and `assets/`. There is n
 
 **Until you do this, the page is in demo mode.** Visitors see the success message, but no email is saved. Send yourself a test signup before you share the link. To preview the success message later, set `DEMO_MODE` to `true`, and set it back before you publish.
 
-## 2. Add your workbook picture
+## 2. Change the workbook picture
 
-Save your Canva mockup as `assets/workbook-preview.png`. It appears by itself in the "what's inside" section. A width of about 900px, under 300 KB, keeps the page fast. Until the file exists, the browser console shows one harmless "404" line for it.
+The picture in the "what's inside" section is `assets/workbook-preview.webp` (900 × 645px). To change it, replace the file, and update `width` and `height` in `index.html` if the new picture has another size. Keep it under 300 KB so the page stays fast.
 
 ## 3. Publish on GitHub Pages
 

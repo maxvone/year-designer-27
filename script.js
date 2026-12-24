@@ -111,13 +111,3 @@ function setUpForm(signup) {
 }
 
 signups.forEach(setUpForm);
-
-// shows assets/workbook-preview.png as soon as that file exists
-const preview = document.querySelector("[data-preview]");
-const picture = new Image();
-picture.alt = "preview of the year designer ’27 workbook";
-picture.onload = () => {
-  preview.append(picture);
-  preview.hidden = false;
-};
-picture.src = "assets/workbook-preview.png";
