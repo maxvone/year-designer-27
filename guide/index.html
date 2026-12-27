@@ -52,10 +52,11 @@
     </section>
   </main>
   <script>
-    // the two email buttons open this page with #digital or #print: start that download right away
-    const link = document.querySelector(`[data-version="${location.hash.replace(/[^a-z]/g, "")}"]`);
+    // kit opens this page with ?v=digital, and the print button in the email adds #print, which wins
+    const version = location.hash || new URLSearchParams(location.search).get("v") || "";
+    const link = document.querySelector(`[data-version="${version.replace(/[^a-z]/g, "")}"]`);
     if (link) {
-      history.replaceState(null, "", location.pathname + location.search); // a refresh won't download again
+      history.replaceState(null, "", location.pathname); // a refresh won't download again
       document.querySelector("[data-status]").textContent = "your download has started. if it didn’t, use the buttons below.";
       link.click();
     }
