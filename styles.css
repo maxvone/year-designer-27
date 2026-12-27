@@ -69,9 +69,9 @@ h1 { margin-top: 14px; font-size: clamp(36px, 11.6vw, 64px); line-height: 1; let
 .signup-input, .signup-button { width: 100%; min-height: 52px; border: 0; border-radius: 0; font: inherit; }
 .signup-input { padding: 0; border-bottom: 1px solid #fff; background: transparent; color: #fff; caret-color: #fff; }
 .signup-input::placeholder { color: #fff; opacity: .92; text-transform: lowercase; }
-.signup-input:focus { outline: none; box-shadow: 0 1px 0 #fff; }
-/* keeps the browser's autofill from painting a box over the photo */
-.signup-input:-webkit-autofill { -webkit-text-fill-color: #fff; transition: background-color 99999s; }
+.signup-input:focus { outline: none; box-shadow: inset 0 -1px #fff; }
+/* the browser forces a light blue background on autofilled fields; clipping it to the text hides the box */
+.signup-input:-webkit-autofill { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: #fff; }
 .signup-button { padding: 0 24px; border: 1px solid #fff; border-radius: 2px; background: transparent; color: #fff; font-weight: 700; text-transform: inherit; cursor: pointer; transition: background-color .2s, color .2s; }
 .signup-button:active, .signup-button[aria-disabled="true"] { background: var(--paper); color: var(--ink); }
 .signup-button[aria-disabled="true"] { cursor: progress; }
